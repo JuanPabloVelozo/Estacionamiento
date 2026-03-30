@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm p-4">
+
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">🅿️ Estacionamiento</h3>
+                <small class="text-muted">Registrar entrada de vehículo</small>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Cliente</label>
+                    <select name="cliente" class="form-select" required>
+                        <option value="">Seleccione un cliente</option>
+                        {% for c in clientes %}
+                        <option value="{{ c.id }}">
+                            {{ c.nombre }} ({{ c.email }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Vehículo</label>
+                    <select name="vehiculo" class="form-select" required>
+                        <option value="">Seleccione un vehículo</option>
+                        {% for v in vehiculos %}
+                        <option value="{{ v.id }}">
+                            {{ v.placa }} - {{ v.modelo }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- TARIFA -->
+                <div class="mb-3">
+                    <label class="form-label">Tarifa</label>
+                    <input 
+                        type="number" 
+                        name="tarifa" 
+                        class="form-control" 
+                        placeholder="Ej: 1500"
+                        required
+                    >
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'estacionamiento_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+
+                    <button class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Registrar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

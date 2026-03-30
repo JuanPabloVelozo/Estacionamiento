@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm p-4">
+
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">🚗 Vehículo</h3>
+                <small class="text-muted">Registrar o editar vehículo</small>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Placa</label>
+                    <input 
+                        name="placa" 
+                        class="form-control" 
+                        placeholder="Ej: AB-CD-12"
+                        value="{{ vehiculo.placa|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Modelo</label>
+                    <input 
+                        name="modelo" 
+                        class="form-control" 
+                        placeholder="Ej: Toyota Corolla"
+                        value="{{ vehiculo.modelo|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Color</label>
+                    <input 
+                        name="color" 
+                        class="form-control" 
+                        placeholder="Ej: Blanco"
+                        value="{{ vehiculo.color|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'vehiculo_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+
+                    <button class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Guardar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

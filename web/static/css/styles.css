@@ -1,0 +1,117 @@
+/* 🌐 BASE */
+body {
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🔝 NAVBAR */
+.navbar {
+    background-color: #1c1f26;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* 📌 SIDEBAR */
+.sidebar {
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 5px 10px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: #ffc107;
+    color: black;
+}
+
+/* 📊 CONTENIDO */
+.content {
+    padding: 25px;
+}
+
+/* 🧱 CARDS */
+.card {
+    border-radius: 15px;
+    border: none;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* 🔘 BOTONES */
+.btn {
+    border-radius: 10px;
+}
+
+/* 📋 TABLAS */
+.table-hover tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* 🧾 FORM */
+select.form-select {
+    cursor: pointer;
+}
+
+
+/* ===================================== */
+/* 📱 RESPONSIVE (MÓVILES Y TABLETS) */
+/* ===================================== */
+
+@media (max-width: 768px) {
+
+    /* 🔄 Sidebar pasa a menú horizontal */
+    .sidebar {
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 10px 0;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 5px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    /* 📊 Ajuste contenido */
+    .content {
+        padding: 15px;
+    }
+
+    /* 🧱 Cards más compactas */
+    .card {
+        margin-bottom: 15px;
+    }
+
+    /* 📋 Tablas más legibles */
+    .table {
+        font-size: 14px;
+    }
+
+    /* 🔝 Navbar centrado */
+    .navbar {
+        text-align: center;
+    }
+
+}

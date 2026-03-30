@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">🚗 Panel de Control</h2>
+    <p class="text-muted">Gestiona clientes, vehículos y estacionamientos</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 text-center h-100">
+            <div class="mb-3">
+                <i class="bi bi-people fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold">Clientes</h5>
+            <p class="text-muted">Administrar usuarios registrados</p>
+            <a href="{% url 'cliente_list' %}" class="btn btn-primary w-100">
+                Ver Clientes
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 text-center h-100">
+            <div class="mb-3">
+                <i class="bi bi-car-front fs-1 text-success"></i>
+            </div>
+            <h5 class="fw-bold">Vehículos</h5>
+            <p class="text-muted">Control de vehículos registrados</p>
+            <a href="{% url 'vehiculo_list' %}" class="btn btn-success w-100">
+                Ver Vehículos
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 text-center h-100 border-warning">
+            <div class="mb-3">
+                <i class="bi bi-p-square fs-1 text-warning"></i>
+            </div>
+            <h5 class="fw-bold">Estacionamiento</h5>
+            <p class="text-muted">Entradas, salidas y control</p>
+            <a href="{% url 'estacionamiento_list' %}" class="btn btn-warning w-100">
+                Ir al Panel
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-5">
+    <div class="card shadow-sm p-4">
+        <h5 class="fw-bold mb-3">📊 Sistema en tiempo real</h5>
+        <p class="text-muted">
+            Administra el flujo de vehículos, controla la capacidad del estacionamiento
+            y gestiona clientes de manera eficiente desde un solo lugar.
+        </p>
+    </div>
+</div>
+
+{% endblock %}
